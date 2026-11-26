@@ -2,6 +2,13 @@
 
 **UT1 · SBD · RA1 · IES Ataulfo Argenta · Castro Urdiales**
 
+> **Estado de esta copia (26-11-2026):** A1–A7 completadas y verificadas. Pasan
+> 4 pruebas de infraestructura, 19 pruebas de alumno (incluidos tres casos
+> propios) y 16 pruebas de integración. Se comprobaron repetición, llegada
+> tardía, persistencia, formatos, Spark local y perfiles de 101.211 y 1.012.011
+> observaciones. Las mediciones están en `reports/` y su interpretación en
+> `docs/informe.md`.
+
 Construirás una plataforma de datos industrial con seis máquinas, cuatro fuentes, escenarios S01–S08 y un panel de calidad, energía e incidencias. Recibes herramientas y componentes preparados para centrar tu trabajo en el tratamiento de los datos, las pruebas y la interpretación de resultados.
 
 **[Leer el enunciado guiado y la rúbrica](https://iesataulfoargentasor.github.io/industrialdata-ut1-guiado/enunciado.html)** · [Guía de actividades](docs/GUIA.md) · [Requisitos y evidencias](docs/EVIDENCIAS.md)

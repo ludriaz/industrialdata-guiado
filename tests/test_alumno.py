@@ -51,3 +51,24 @@ def test_A6_denominators(args,expected):
 def test_A7_pandas():
     df=pd.DataFrame([dict(machine_id='M01',timestamp_utc='2026-01-01T00:00:00Z',variable='power',value=2),dict(machine_id='M01',timestamp_utc='2026-01-01T00:01:00Z',variable='power',value=4),dict(machine_id='M01',timestamp_utc='2026-01-01T00:02:00Z',variable='temperature',value=90)])
     assert pandas_agregar(df).to_dict('records')==[dict(machine_id='M01',hour='2026-01-01 00:00:00',mean_power=3.0,n=2)]
+
+
+# Casos propios: documentan límites que suelen producir falsos positivos.
+def test_A1_physical_limits_are_inclusive_and_timezone_is_required():
+    row, sensor, catalog = sample()
+    for value in (sensor['physical_min'], sensor['physical_max']):
+        assert a.normalizar(row | {'value': value}, sensor, catalog)['value'] == value
+    with pytest.raises(ValueError, match='timezone_required'):
+        a.normalizar(row | {'timestamp_utc': '2026-01-01T00:01:00'}, sensor, catalog)
+
+
+def test_A2_same_measurement_with_later_ingestion_is_duplicate():
+    row, _, _ = sample()
+    later = row | {'event_id': 'otro', 'ingested_at_utc': '2026-01-02T00:00:00Z'}
+    assert a.clasificar(later, row) == 'duplicate'
+
+
+def test_A5_clips_a_segment_crossing_the_hour_boundary():
+    start = timestamp('2026-01-01T01:00:00Z')
+    times = [start - timedelta(seconds=30), start + timedelta(seconds=30)]
+    assert a.energia(times, [12, 99], start, start + timedelta(hours=1)) == pytest.approx((.1, 30))
